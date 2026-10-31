@@ -44,6 +44,8 @@ Later carries one property and no content: **it ends.** The bound is never consu
 
 **Therefore the boundary is a filter applied before ranking, not a term inside a sum.** Any commitment negative there is excluded regardless of near return. The filter fires on compiled structure, never on disposition and never on a computed ratio: a commitment whose near return degrades its own capital keeps a locally valid ratio the whole way down.
 
+Cross-rung exclusion (`CYCLE.md`, selection function `cross`) is not this filter: it gates eligibility on recoverable rung deltas inside the ladder — a per-rung profile condition applied to already-scored steps — and never computes against the terminal-bound denominator. This filter still excludes on non-convertible denominators before any scoring runs.
+
 ---
 
 ## Profile, not total
@@ -64,26 +66,36 @@ Score return per position; do not aggregate. Now is measured (recoverable denomi
 
 Canonical prose: `docs/resonance-matrix.md` (the Conditional Resonance Matrix, "Yes, when" protocol). A commitment is governed by conditions, not binary approval: entry, continuation, and exit are checkable claims stated at the moment capital is committed — deprecation parameters exist from approval, not from decay.
 
-**Admissibility bounds the conditional Yes.** An admissible proposal is never rejected outright; it is a "Yes, when" — an activation threshold stated in independently observable evidence, awaiting resolution. The burden of proof sits with the proposer: gather the evidence, don't fight a gatekeeper. Inadmissible proposals — negative at the terminal bound, or spending irrecoverable margin for recoverable return — are filtered out before ranking and receive No. Keeping them alive as conditional approvals is the carrying cost the latent portfolio exists to control.
+**Admissibility bounds the conditional Yes.** An admissible proposal is never rejected outright; it is a "Yes, when" — an activation threshold and steerability bound stated in independently observable evidence, recorded on a Latent commitment issue awaiting resolution. The burden of proof sits with the proposer: gather the evidence, don't fight a gatekeeper. Inadmissible proposals — negative at the terminal bound, or spending irrecoverable margin for recoverable return — are filtered out before ranking and receive No. Keeping them alive as conditional approvals is the carrying cost the latent portfolio exists to control.
 
 **Threshold ≠ allocation.** Activation evidence establishes eligibility, never entitlement. A commitment deploys when: *admissible ∧ activation evidence valid ∧ next increment selected* by marginal comparison against eligible alternatives. A met threshold that skips the selection function is allocation by queue position — the entitlement-at-threshold signature.
 
-**State ≠ funding.** Lifecycle states — Latent → Committing → Operating → Retiring → Closed — are distinct from the funding predicate, which is evaluated on any state. An Operating commitment can warrant exit capital while expansion capital no longer pays; conflating the two strands the exit. The lifecycle bounds one commitment, not the entity ladder: Closed is a release of margin, not a goal-shaped terminus — the margin-intact and margin-spent paths to it are distinguished by the Exit field.
+**State ≠ funding.** Lifecycle states — Latent → Committing → Operating → Retiring → Closed (plus direct Latent → Closed when an Activation steerability bound expires or Invalidation fires before Committing, since no capital was deployed and no Retiring transition is needed) — are distinct from the funding predicate, which is evaluated on any state. An Operating commitment can warrant exit capital while expansion capital no longer pays; conflating the two strands the exit. The lifecycle bounds one commitment, not the entity ladder: Closed is a release of margin, not a goal-shaped terminus — the margin-intact and margin-spent paths to it are distinguished by the Exit field.
 
 **Sunset is margin-based, not decay-based.** The exit trigger fires when continued operation threatens the margin required for orderly transition — not when returns merely decline. Expansion capital and exit capital are separate denominators; exit is often funded after expansion stops paying. A fired exit trigger establishes eligibility for exit capital, never entitlement: the transition still runs the selection function — what changes is that exit capital competes and expansion capital no longer does. This is exit management, set 7 spans 4–5; the "Sunset when" condition is a check on the margin term, fired while exit capacity remains.
 
 **Hysteresis.** Entry and exit thresholds carry persistence rules — a reading holds across N observations before it fires a state change — so noise near a threshold cannot cycle deploy/withdraw. Persistence counts observations of the relevant drift term, never calendar time, and it gates the firing of state changes only: readings still expire on drift, and hysteresis never extends a reading's life. A persistence rule is itself a forecast and requires a resolution record like everything else.
 
-**The conditional commitment record** — instantiated on the commitment's issue, alongside the V/P/C forecast, before execution:
+**The conditional commitment record** — instantiated on the commitment's issue (at Latent registration for a "Yes, when" option, or alongside the V/P/C forecast before execution when Decide selects a commitment-opening step):
 
 | Field | Question it answers |
 |---|---|
-| Activation | What independently observable evidence makes this eligible? ("Yes, when…") |
+| Activation | What independently observable evidence makes this eligible ("Yes, when…"), and within what steerability bound (substrate reading or window, never calendar alone) must that evidence arrive while the option remains steerable? Evidence that can arrive only after the bound cannot satisfy Activation (`Expired latent` below). |
 | Allocation | Why does its next increment outrank eligible alternatives now? |
 | Continuation | What evidence keeps the commitment warranted while Operating? |
 | Invalidation | What finding defeats the thesis or expires the evidence? |
 | Exit | What margin condition triggers Retiring; what capacity must survive to reach Closed? |
 | Authority | Who verifies the evidence and rules the transition? (No role grades itself; Acceptance-class disposition remains Owner-reserved.) |
+
+**Slingshot record** — five-field home for a temporary rung deceleration (`CYCLE.md` Definition of Success 4 points here). Instantiated on the step's issue, before execution, by any step whose forecast increases a non-target rung's distance; a commitment-opening step may carry it alongside the commitment record.
+
+| Field | Question it answers |
+|---|---|
+| Affected rung | Which non-target scope-ladder rung's distance increases, and by how many open verification statements? |
+| Recovery condition and bound | What independently observable evidence, at what stated bound, restores the distance? |
+| Margin | Only recoverable margin is spent — stricter than the selection-function filter (`CYCLE.md`), which excludes terminal-bound-negative commitments and irrecoverable-for-recoverable trades; this record never licenses past the terminal-bound filter |
+| Recovery observability | Who observes recovery at the bound (the Auditor per `ROLES.md` — no role grades itself), and through what channel — never the step's own claim? |
+| Higher-rung effect | At least one named rung above the affected rung (or the top rung — the terminal form's) strictly improves by the recovery bound — strictly improves = at least one pre-declared verification statement on that rung becomes true by the bound, observed per Recovery observability — and no rung above the affected rung is decelerated further, stated per rung, no netting (profile, not total) |
 
 ---
 
@@ -91,7 +103,7 @@ Canonical prose: `docs/resonance-matrix.md` (the Conditional Resonance Matrix, "
 
 Three states (Now, Far, Unreachable) and two checks (Near — first crossing, a successor prediction must be made; End — last crossing, no successor prediction is useful). States bound the predictive region; checks are the only points where the world scores what was held.
 
-Decompose each commitment into three to five independently drifting terms — fastest drift relative to the commitment interval, weighted by consequence. **Terms below the cut are registered as assumed non-drifting, explicitly:** a term with no horizon is treated as non-drifting either way; stating it converts a silent default into a claim. Positions fire per term, asynchronously.
+Decompose each commitment into three to five independently drifting terms (`CYCLE.md` Audit item 6, Term independence) — fastest drift relative to the commitment interval, weighted by consequence. **Terms below the cut are registered as assumed non-drifting, explicitly:** a term with no horizon is treated as non-drifting either way; stating it converts a silent default into a claim. Positions fire per term, asynchronously.
 
 On Near firing, re-derive the far positions from the current reading — they remain predictions because they are reprojected before being approached. End is unreachable by construction: drift large enough to bring it closer has already crossed Near.
 
@@ -126,3 +138,6 @@ Spans: **1–3 risk management** (responses exist, capital recoverable, readings
 | Reinstatement | Successor derived by importing old terms, thresholds, rules | Rebuild the term set from the changed substrate |
 | Under-refinement | Commitment run at a set too coarse to hold its failure mode | Self-concealing — check the split signals |
 | Entitlement at threshold | Activation evidence treated as allocation ("threshold met, so fund it") | Run the selection function; a met threshold establishes eligibility only |
+| Expired latent | Latent commitment whose Activation steerability bound passed with no transition recorded, or whose Activation evidence can arrive only after its bound | Record Closed (or re-derive); carrying a Latent commitment past its steerability bound is latent-portfolio cost with no exercisable option (Conditional commitments — Activation; enforce via `CYCLE.md` Audit item 6) |
+| Metric substitution | A verification statement or surfaced goal restatement diverges from the `docs/scope.md` scope-ladder rung, terminal form, or prior pre-declared verification statement with no Owner act recorded | Restore the criterion, or surface a metric-change request via a sanction-request record (`ROLES.md` rule 4; `CYCLE.md` Autonomy; enforce via `CYCLE.md` Audit item 6) |
+| Local acceleration, cross-rung deceleration | Target verification holds while another rung has been decelerated (Definition of Success 4 metric: regression or forced-new statements) without a valid Slingshot record | Missing or unmet Slingshot record (`HORIZONS.md`, five fields; `CYCLE.md` Definition of Success 4); enforce via Audit item 6 Cross-rung integrity |
