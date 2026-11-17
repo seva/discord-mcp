@@ -144,7 +144,7 @@ It also means the filter cannot fire on a computed ratio. For any commitment who
 
 ## 3.4 Profile, not total
 
-Score return per position. **Do not aggregate.**
+Score each position on its own term sheet. **Do not aggregate.**
 
 - Now: measured. Denominator recoverable.
 - Far: heuristic. Tag as such; expose the parameters.
@@ -158,7 +158,7 @@ Weighting positions into one number *is* the decision, not an input to it. A tot
 
 **Within one commitment, compare across horizons.** Now against Far is the profile's purpose — the inversion point is exactly this comparison. Delayed gratification is the case where Now is low, Far is high, and the shape says take it.
 
-The far term is discounted for being an *estimate*, not for being distant. Collapsing the epistemic discount into a temporal one makes every deferred return look worse than it is.
+The far term carries its uncertainty as P on the position's term sheet, not as a discount for being distant. Collapsing the epistemic term into a temporal one makes every deferred return look worse than it is.
 
 **Between commitments, compare marginal return on the next increment of budget.**
 
@@ -171,7 +171,7 @@ Two corrections follow:
 - Score the incumbent by what the next increment buys, not by what the commitment has produced.
 - Score the newcomer by what its next increment buys, not by its full profile.
 
-Estimate quality then discriminates. Where one side's marginal rate is measured and the other's is projected, the projection carries an epistemic discount — applied as a discount, not as disqualification.
+Estimate quality then discriminates. Where one side's marginal rate is measured and the other's is projected, the projection states its uncertainty as P on its term sheet — a stated term, not a disqualification.
 
 **Switching has a denominator of its own.** Transition cost is real, and the profile difference usually lives in the heuristic region. Marginal differences do not justify a switch.
 

@@ -50,14 +50,14 @@ Cross-rung exclusion (`CYCLE.md`, selection function `cross`) is not this filter
 
 ## Profile, not total
 
-Score return per position; do not aggregate. Now is measured (recoverable denominator); Far is heuristic, tagged as such with parameters exposed; the boundary is a filter, no ratio. The output is a shape — the decision-relevant quantity is where return inverts across positions, which no single-horizon ratio produces and no total carries. Weighting positions into one number *is* the decision, returned to the aggregator hidden.
+Score each position on its own term sheet; do not aggregate. Now is measured (recoverable denominator); Far is heuristic, tagged as such with parameters exposed; the boundary is a filter, no ratio. The output is a shape — the decision-relevant quantity is where return inverts across positions, which no single-horizon ratio produces and no total carries. Weighting positions into one number *is* the decision, returned to the aggregator hidden.
 
 ---
 
 ## Allocation
 
-- **Within a commitment:** compare across horizons. Now against Far — the inversion point. Far terms are discounted for being estimates (the P in V × P), never for being distant; collapsing the epistemic discount into a temporal one makes every deferred return look worse than it is.
-- **Across commitments:** compare **marginal return on the next increment of budget**, at each commitment's current phase. A level against a margin is a category error — a newcomer's full profile weighed against an incumbent's remaining margin credits the newcomer with returns already banked. This is the mechanism of serial abandonment. Score every side by what its next increment buys; where one rate is measured and the other projected, the projection carries an epistemic discount — applied as a discount, not disqualification.
+- **Within a commitment:** compare across horizons. Now against Far — the inversion point. Far terms carry their uncertainty as P on the position's term sheet, never as a discount for being distant; collapsing the epistemic term into a temporal one makes every deferred return look worse than it is.
+- **Across commitments:** compare **marginal return on the next increment of budget**, at each commitment's current phase. A level against a margin is a category error — a newcomer's full profile weighed against an incumbent's remaining margin credits the newcomer with returns already banked. This is the mechanism of serial abandonment. Score every side by what its next increment buys; where one rate is measured and the other projected, the projection states its uncertainty as P on its term sheet — a stated term, not a disqualification.
 - **Switching** has its own denominator: transition cost, usually living in the heuristic region. Marginal differences do not justify a switch.
 
 ---
@@ -76,7 +76,7 @@ Canonical prose: `docs/resonance-matrix.md` (the Conditional Resonance Matrix, "
 
 **Hysteresis.** Entry and exit thresholds carry persistence rules — a reading holds across N observations before it fires a state change — so noise near a threshold cannot cycle deploy/withdraw. Persistence counts observations of the relevant drift term, never calendar time, and it gates the firing of state changes only: readings still expire on drift, and hysteresis never extends a reading's life. A persistence rule is itself a forecast and requires a resolution record like everything else.
 
-**The conditional commitment record** — instantiated on the commitment's issue (at Latent registration for a "Yes, when" option, or alongside the V/P/C forecast before execution when Decide selects a commitment-opening step):
+**The conditional commitment record** — instantiated on the commitment's issue (at Latent registration for a "Yes, when" option, or alongside the commitment's term sheet before execution when Decide selects a commitment-opening step):
 
 | Field | Question it answers |
 |---|---|

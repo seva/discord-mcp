@@ -21,6 +21,8 @@
 
 **Start:** Read `AGENTS.md` → open linked GitHub issue → scan `IMPLEMENTATION.md` checkboxes.
 
+**Style:** Follow ASD-STE100 for prose, CLRS for steps, Gherkin for cases, reasonably.
+
 **End:** Update checkboxes + post one comment to the open issue (what was tried, what was found, what's next).
 
 ---

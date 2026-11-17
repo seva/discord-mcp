@@ -29,17 +29,17 @@ Select exactly one step satisfying all four:
 
 **Filter before rank** (`HORIZONS.md`) — directions carrying commitments that are negative at the terminal bound, or that spend irrecoverable margin for recoverable return, are excluded before any scoring runs. The boundary is a filter, not a term in a sum; no near return outweighs it, and no ratio computes it.
 
-**Marginal, not level** — a step is scored by what the next increment of budget buys, at its commitment's current phase. Banked value of incumbent commitments never enters the comparison; a newcomer's full projected profile against an incumbent's remaining margin is the serial-abandonment error. Projected rates carry an epistemic discount (a lower P) — never a temporal one, and never disqualification.
+**Marginal, not level** — a step is scored by what the next increment of budget buys, at its commitment's current phase. Banked value of incumbent commitments never enters the comparison; a newcomer's full projected profile against an incumbent's remaining margin is the serial-abandonment error. Projected rates carry their uncertainty inside each figure's derivation — never a temporal discount, and never disqualification.
 
 **Refinement level scales with commitment cost** — recoverable steps are scored on scalar RAROC; steps committing irrecoverable margin are scored per horizon position (profile, not total) at the refinement set the commitment costs, and their profile is never aggregated into a single number.
 
-RAROC = (V × P) / C — V: value protected or unlocked (1–5), P: probability it materializes (0–1), C: cost to remediate or execute (1–5). P is the epistemic discount; distance in time discounts nothing by itself.
+**RAROC definition** — RAROC = (Revenue − Expenses − Expected Loss + Income from Capital) / Economic Capital. Expected Loss = PD × LGD × EAD. The output is a percentage. The decision rule compares the percentage with a hurdle rate, the cost of capital. The hurdle rate is 10%: a score at or above 10% passes; a score below 10% fails. This cycle's step scoring runs on a per-step term sheet. The scorer completes the sheet for the step before any score prints. The sheet carries the step's target value and the step's own figures for Revenue, Expenses, Expected Loss, Income from Capital, and Economic Capital, each from the step's record. Every figure on the sheet is in dollars. Expenses are owner time for the step plus agentic expenses for the step. Each agentic figure states its provider, its model, its usage, and its price source at the scoring date. Expected Loss comes from the step's own failure loss, named on the sheet. Income from Capital uses the risk-free rate recorded at the scoring date; the rate's source is the Bank of Canada policy rate record. Uncertainty enters the sheet only through each figure's own derivation and through Expected Loss. Distance in time discounts nothing by itself. Where the step's record exposes no capital beyond its expenses, the sheet prints expected net value in dollars as the decision quantity instead of a percentage. References to forecast or realized RAROC in this document mean the term-sheet score.
 
-Default Activation for recoverable scalar-scored steps is forecast RAROC ≥ 1, with V, P, C named on a channel independent of the claim. Steps committing irrecoverable margin take no scalar default — their Activation is a checkable profile condition at the refinement set their cost licenses (`HORIZONS.md`, Conditional commitments). The floor is universal for recoverable scalar steps: a step forecasting below it is ineligible, and argmax runs over eligible steps only. When choosable steps exist but none is eligible, none executes — the best sub-unit direction is surfaced to the Owner as a legislative signal (`surface` in the selection function); that branch never ends silently. Sub-unit = forecast RAROC < 1, below breakeven on the unit of account; the signal carries the best sub-floor choosable step and the direction it belongs to.
+Default Activation for recoverable scalar-scored steps is a forecast score at or above the hurdle, with the term sheet's terms named on a channel independent of the claim. On a sheet that prints expected net value, Activation is a positive expected net value. Steps committing irrecoverable margin take no scalar default — their Activation is a checkable profile condition at the refinement set their cost licenses (`HORIZONS.md`, Conditional commitments). The Activation condition is universal for recoverable scalar steps: a step forecasting below it is ineligible, and argmax runs over eligible steps only. When choosable steps exist but none is eligible, none executes — the best sub-hurdle direction is surfaced to the Owner as a legislative signal (`surface` in the selection function); that branch never ends silently. Sub-hurdle = a forecast below its Activation condition; the signal carries the best sub-hurdle choosable step and the direction it belongs to.
 
 Every step that advances scope position is scored and its value made visible — including steps requiring unsanctioned external dependencies. Whenever the top-scoring feasible step is unchoosable solely for lack of sanction, it is surfaced to the Owner as a sanction decision — whether or not a lower-scoring choosable step executes. "Choosable" governs whether the cycle stalls, never whether a step is scored or surfaced.
 
-Output: the step, recorded as a GitHub issue or an `IMPLEMENTATION.md` task, together with its expected-RAROC forecast (V, P, C) — the value that success must demonstrate — and, when the step's forecast decelerates any non-target rung, the per-rung deceleration forecast (each affected rung: regressions and forced-new statements; the input `cross` reads; a categorical negative in that forecast — no decomposition direction avoids the deceleration — is admissible only once the directions considered are enumerated with their rejection reasons; an unenumerated negative is an unfounded forecast). Steps that open or extend a commitment carry the conditional commitment record (`HORIZONS.md`, Conditional commitments — six fields, Activation through Authority), stated before execution, so the withdrawal conditions exist from the moment capital is committed. A met activation threshold makes a step eligible; selection still runs (entitlement at threshold is an error signature).
+Output: the step, recorded as a GitHub issue or an `IMPLEMENTATION.md` task, together with its forecast term sheet — the values that success must demonstrate — and, when the step's forecast decelerates any non-target rung, the per-rung deceleration forecast (each affected rung: regressions and forced-new statements; the input `cross` reads; a categorical negative in that forecast — no decomposition direction avoids the deceleration — is admissible only once the directions considered are enumerated with their rejection reasons; an unenumerated negative is an unfounded forecast). Steps that open or extend a commitment carry the conditional commitment record (`HORIZONS.md`, Conditional commitments — six fields, Activation through Authority), stated before execution, so the withdrawal conditions exist from the moment capital is committed. A met activation threshold makes a step eligible; selection still runs (entitlement at threshold is an error signature).
 Never queue a second step; the next is chosen only after the current one completes.
 
 ### 3. Execute
@@ -98,7 +98,7 @@ External prerequisites are real: they block the deployments they gate, and gap a
 
 Disposition is legislative. Deciding that a commitment has reached Acceptance — longevity (preserve the substrate, extend current positions) versus seeding (fund a successor, release the substrate) — and deriving a successor at Reinception are Owner acts of the sanction class: surfaced by the cycle with its evidence, decided outside it, recorded on the relevant issue. The cycle never disposes of the entity it runs in.
 
-**Sanction-request record.** Every surfaced signal to the Owner — a sanction decision, a sub-unit signal, a disposition at Acceptance or Reinception, or a hung review escalated under `ROLES.md` rule 5 — carries six fields: (1) **Claim** (the exception, sub-unit direction, disposition, or dispute ruling requested); (2) **Forecast** (`V, P, C` named on a channel independent of the claim, or the licensed horizon profile for irrecoverable-margin steps); (3) **Conceded facts** (each a pointer to its home under `METHODOLOGY.md` Record Economics); (4) **Metric** (the target `docs/scope.md` scope-ladder rung, terminal form, or pre-declared verification statement restated verbatim, or an explicit metric-change request per `ROLES.md` rule 4); (5) **Verification statement** (the concrete observable that will test the requested step or ruling); and (6) **Commitment record** (the six-field `HORIZONS.md` conditional commitment record with `Invalidation` populated when the surfaced option opens or extends a commitment, or `N/A — no commitment opened or extended` otherwise). A surfaced signal missing any field is a gap (Audit item 3).
+**Sanction-request record.** Every surfaced signal to the Owner — a sanction decision, a sub-hurdle signal, a disposition at Acceptance or Reinception, or a hung review escalated under `ROLES.md` rule 5 — carries six fields: (1) **Claim** (the exception, sub-hurdle direction, disposition, or dispute ruling requested); (2) **Forecast** (the term sheet's terms named on a channel independent of the claim, or the licensed horizon profile for irrecoverable-margin steps); (3) **Conceded facts** (each a pointer to its home under `METHODOLOGY.md` Record Economics); (4) **Metric** (the target `docs/scope.md` scope-ladder rung, terminal form, or pre-declared verification statement restated verbatim, or an explicit metric-change request per `ROLES.md` rule 4); (5) **Verification statement** (the concrete observable that will test the requested step or ruling); and (6) **Commitment record** (the six-field `HORIZONS.md` conditional commitment record with `Invalidation` populated when the surfaced option opens or extends a commitment, or `N/A — no commitment opened or extended` otherwise). A surfaced signal missing any field is a gap (Audit item 3).
 
 ---
 
@@ -112,7 +112,7 @@ feasible  = { s : advances scope position ∧ passes phase gate ∧ atomic ∧ s
 choosable = { s ∈ feasible : requires no unsanctioned external dependency }
 scored    = feasible — every feasible step is scored and made visible, sanctioned or not
 score     = marginal return of the next budget increment at the commitment's current
-            phase; banked value never enters; projections carry an epistemic discount P,
+            phase; banked value never enters; projections carry their uncertainty inside the figure's derivation,
             never a temporal one
 refine    = recoverable steps scored scalar; steps committing irrecoverable margin scored
             per-position (profile, not total) at the set their cost licenses
@@ -126,8 +126,9 @@ cross     = a step fails cross iff its forecast decelerates any non-target rung
             (HORIZONS.md, Slingshot record) — an eligibility gate only: cross-failing
             steps remain feasible and scored, never silently excluded; not the
             terminal-bound filter (`HORIZONS.md`, Filter before rank)
-eligible  = { s ∈ choosable : s meets its Activation condition — forecast RAROC ≥ 1 for
-            recoverable scalar steps; the licensed profile condition for steps committing
+eligible  = { s ∈ choosable : s meets its Activation condition — a forecast at or above
+            the hurdle for recoverable scalar steps (a positive expected net value where
+            the sheet prints dollars); the licensed profile condition for steps committing
             irrecoverable margin (HORIZONS.md, Conditional commitments)
             ∧ survives cross }
 next_step = argmax RAROC(s) over s ∈ eligible, if eligible ≠ ∅
@@ -139,7 +140,7 @@ next_step = argmax RAROC(s) over s ∈ eligible, if eligible ≠ ∅
             no Owner signal, and if neither yields an eligible step that step is
             recorded ineligible and the else-branch re-evaluates without it;
             Activation-below — every choosable step falls below its Activation
-            condition — ⇒ sub-unit signal (surface);
+            condition — ⇒ sub-hurdle signal (surface);
             feasible = ∅ ⇒ neither signal has a referent — Orient
             resolves which state obtains (surface)
 commit    = evaluated after next_step, on the step that opens or extends a commitment:
@@ -152,7 +153,7 @@ surface   = legislative signals to the Owner, each formatted as a six-field
             Metric, Verification statement, Commitment record): the top-scoring
             feasible step is unchoosable ⇒ sanction decision, whether or not a
             choosable step executes; choosable ≠ ∅ and every choosable step falls
-            below its Activation condition ⇒ sub-unit signal — the best sub-unit
+            below its Activation condition ⇒ sub-hurdle signal — the best sub-hurdle
             direction is surfaced, never a silent stall; Acceptance/Reinception
             disposition (Autonomy) and hung review (`ROLES.md` rule 5) use the same
             record. feasible = ∅ routes to Orient, not to a signal: the terminal
